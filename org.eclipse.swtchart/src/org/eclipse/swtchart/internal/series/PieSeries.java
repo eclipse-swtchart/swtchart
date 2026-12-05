@@ -48,7 +48,8 @@ public class PieSeries extends CircularSeries {
 			}
 		}
 
-		if(node.isVisible() == false) {
+		// a slice without width, e.g. with value 0, has nothing to draw, not even its boundaries
+		if(node.isVisible() == false || node.getAngleBounds().y == 0) {
 			return;
 		}
 
