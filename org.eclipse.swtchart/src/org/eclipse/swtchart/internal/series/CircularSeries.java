@@ -326,6 +326,15 @@ public abstract class CircularSeries extends Series implements ICircularSeries {
 		 */
 		drawNode(getRootPointer(), gc, xAxis, yAxis);
 		/*
+		 * When all values are 0 no slice has any width, so draw the outline of the empty ring.
+		 */
+		if(getRootPointer().getValue() == 0 && !getRootPointer().getChildren().isEmpty()) {
+			int level = this instanceof PieSeries ? 1 : 2;
+			int xStart = xAxis.getPixelCoordinate(-level);
+			int yStart = yAxis.getPixelCoordinate(level);
+			gc.drawOval(xStart, yStart, xAxis.getPixelCoordinate(level) - xStart, yAxis.getPixelCoordinate(-level) - yStart);
+		}
+		/*
 		 * highlight just the required node.
 		 */
 		if(highlightedNode != null && borderColorHighlight != null) {
