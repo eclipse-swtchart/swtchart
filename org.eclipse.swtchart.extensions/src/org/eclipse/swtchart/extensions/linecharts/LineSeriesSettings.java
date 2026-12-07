@@ -25,6 +25,7 @@ public class LineSeriesSettings extends AbstractPointSeriesSettings implements I
 	private int antialias = SWT.DEFAULT;
 	private boolean enableArea = true;
 	private boolean areaStrict = false;
+	private boolean areaFromLowerBound = false;
 	private Color lineColor = Display.getDefault().getSystemColor(SWT.COLOR_RED);
 	private int lineWidth = 1;
 	private boolean enableStack = false;
@@ -67,6 +68,18 @@ public class LineSeriesSettings extends AbstractPointSeriesSettings implements I
 	public void setAreaStrict(boolean areaStrict) {
 
 		this.areaStrict = areaStrict;
+	}
+
+	@Override
+	public boolean isAreaFromLowerBound() {
+
+		return areaFromLowerBound;
+	}
+
+	@Override
+	public void setAreaFromLowerBound(boolean areaFromLowerBound) {
+
+		this.areaFromLowerBound = areaFromLowerBound;
 	}
 
 	@Override
@@ -175,6 +188,7 @@ public class LineSeriesSettings extends AbstractPointSeriesSettings implements I
 			sink.setAntialias(source.getAntialias());
 			sink.setEnableArea(source.isEnableArea());
 			sink.setAreaStrict(source.isAreaStrict());
+			sink.setAreaFromLowerBound(source.isAreaFromLowerBound());
 			sink.setSymbolType(source.getSymbolType());
 			sink.setSymbolSize(source.getSymbolSize());
 			sink.setSymbolColor(source.getSymbolColor());

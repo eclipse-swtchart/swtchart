@@ -69,6 +69,20 @@ public interface ILineSeriesSettings extends IPointSeriesSettings {
 	void setAreaStrict(boolean areaStrict);
 
 	/**
+	 * Returns whether the area is filled from the lower bound of the Y axis range
+	 * instead of the zero line.
+	 */
+	boolean isAreaFromLowerBound();
+
+	/**
+	 * Sets whether the area shall be filled from the lower bound of the Y axis range
+	 * instead of the zero line, so that negative values are not shown as inverted
+	 * areas. Only has an effect if the area is enabled, see
+	 * {@link #setEnableArea(boolean)}.
+	 */
+	void setAreaFromLowerBound(boolean areaFromLowerBound);
+
+	/**
 	 * Returns the color used to draw the line.
 	 */
 	Color getLineColor();

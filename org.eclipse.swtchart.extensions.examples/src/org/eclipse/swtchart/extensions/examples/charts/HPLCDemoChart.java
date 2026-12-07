@@ -42,6 +42,11 @@ import org.eclipse.swtchart.extensions.marker.LabelMarker;
  * Simulated HPLC-UV chromatogram with a gradient baseline drift, an injection
  * peak (positive spike followed by a negative refractive index dip at the void
  * time), a negative system peak and a couple of tailing analyte peaks.
+ * <p>
+ * The upper chart fills the area from the zero line, which shows the negative
+ * signals as inverted areas. The lower chart fills the area from the lower
+ * bound of the Y axis range instead, see
+ * {@link ILineSeriesSettings#setAreaFromLowerBound(boolean)}.
  */
 public class HPLCDemoChart {
 
@@ -76,15 +81,28 @@ public class HPLCDemoChart {
 		Display display = new Display();
 		Shell shell = new Shell(display);
 		shell.setText("DemoChart_HPLC");
-		shell.setSize(1200, 500);
-		shell.setLayout(new FillLayout());
+		shell.setSize(1200, 1000);
+		shell.setLayout(new FillLayout(SWT.VERTICAL));
+
+		createChart(shell, "HPLC-UV Chromatogram (254 nm), area from the zero line", false);
+		createChart(shell, "HPLC-UV Chromatogram (254 nm), area from the lower bound", true);
+		shell.open();
+
+		while(!shell.isDisposed()) {
+			if(!display.readAndDispatch()) {
+				display.sleep();
+			}
+		}
+		display.dispose();
+	}
+
+	private static void createChart(Shell shell, String title, boolean areaFromLowerBound) {
 
 		LineChart lineChart = new LineChart(shell, SWT.NONE);
 		lineChart.setFileName("DemoChart_HPLC");
-		shell.open();
 
 		IChartSettings chartSettings = lineChart.getChartSettings();
-		chartSettings.setTitle("HPLC-UV Chromatogram (254 nm)");
+		chartSettings.setTitle(title);
 		chartSettings.setTitleVisible(true);
 		RangeRestriction rangeRestriction = chartSettings.getRangeRestriction();
 		rangeRestriction.setZeroX(false);
@@ -104,7 +122,7 @@ public class HPLCDemoChart {
 		lineChart.applySettings(chartSettings);
 
 		List<ILineSeriesData> lineSeriesDataList = new ArrayList<>();
-		lineSeriesDataList.add(createChromatogram(new Color(0, 90, 180)));
+		lineSeriesDataList.add(createChromatogram(new Color(0, 90, 180), areaFromLowerBound));
 		lineSeriesDataList.add(createZeroLine(new Color(160, 160, 160)));
 		lineSeriesDataList.add(createPeakApexes(new Color(200, 0, 0)));
 		lineChart.addSeriesData(lineSeriesDataList, ICompressionSupport.NO_COMPRESSION);
@@ -112,16 +130,9 @@ public class HPLCDemoChart {
 		LabelMarker labelMarker = new LabelMarker(lineChart.getBaseChart());
 		labelMarker.setLabels(List.of(LABELS), 2, SWT.VERTICAL);
 		lineChart.getBaseChart().getPlotArea().addCustomPaintListener(labelMarker);
-
-		while(!shell.isDisposed()) {
-			if(!display.readAndDispatch()) {
-				display.sleep();
-			}
-		}
-		display.dispose();
 	}
 
-	private static ILineSeriesData createChromatogram(Color color) {
+	private static ILineSeriesData createChromatogram(Color color, boolean areaFromLowerBound) {
 
 		int size = (int)(RUN_TIME * 60.0 * SAMPLING_RATE) + 1;
 		double[] xSeries = new double[size];
@@ -155,7 +166,8 @@ public class HPLCDemoChart {
 		LineSeriesData lineSeriesData = new LineSeriesData(seriesData);
 		ILineSeriesSettings lineSeriesSettings = lineSeriesData.getSettings();
 		lineSeriesSettings.setLineColor(color);
-		lineSeriesSettings.setEnableArea(false);
+		lineSeriesSettings.setEnableArea(true);
+		lineSeriesSettings.setAreaFromLowerBound(areaFromLowerBound);
 		return lineSeriesData;
 	}
 

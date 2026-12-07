@@ -921,6 +921,7 @@ public class BaseChart extends AbstractExtendedChart implements IKeyboardSupport
 		lineSeries.setAntialias(lineSeriesSettings.getAntialias());
 		lineSeries.enableArea(lineSeriesSettings.isEnableArea());
 		lineSeries.setAreaStrict(lineSeriesSettings.isAreaStrict());
+		lineSeries.setAreaFromLowerBound(lineSeriesSettings.isAreaFromLowerBound());
 		lineSeries.setSymbolType(lineSeriesSettings.getSymbolType());
 		lineSeries.setSymbolSize(lineSeriesSettings.getSymbolSize());
 		lineSeries.setSymbolColor(lineSeriesSettings.getSymbolColor());
