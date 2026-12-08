@@ -12,6 +12,7 @@
  * Christoph Läubrich - add support for datamodel
  * Frank Buloup = Internationalization
  * Philip Wenig - series settings mappings, Bresenham drawing mode
+ * Matthias Mailänder - area from the lower bound
  *******************************************************************************/
 package org.eclipse.swtchart.internal.series;
 
@@ -63,6 +64,7 @@ public class LineSeries<T> extends Series<T> implements ILineSeries<T> {
 	private int lineWidth = DEFAULT_LINE_WIDTH;
 	private boolean areaEnabled = false;
 	private boolean areaStrict = false;
+	private boolean areaFromLowerBound = false;
 	private boolean stepEnabled = false;
 	private int antialias = DEFAULT_ANTIALIAS;
 	private String extendedSymbolType = "😂"; //$NON-NLS-1$
@@ -268,6 +270,18 @@ public class LineSeries<T> extends Series<T> implements ILineSeries<T> {
 	}
 
 	@Override
+	public boolean isAreaFromLowerBound() {
+
+		return areaFromLowerBound;
+	}
+
+	@Override
+	public void setAreaFromLowerBound(boolean areaFromLowerBound) {
+
+		this.areaFromLowerBound = areaFromLowerBound;
+	}
+
+	@Override
 	public void enableStep(boolean enabled) {
 
 		stepEnabled = enabled;
@@ -317,7 +331,7 @@ public class LineSeries<T> extends Series<T> implements ILineSeries<T> {
 		int y1 = yAxis.getPixelCoordinate(yseries[index]);
 		int y2 = yAxis.getPixelCoordinate(yseries[index + 1]);
 		int y3, y4;
-		double baseYCoordinate = yAxis.getRange().lower > 0 ? yAxis.getRange().lower : 0;
+		double baseYCoordinate = areaFromLowerBound || yAxis.getRange().lower > 0 ? yAxis.getRange().lower : 0;
 		if(yAxis.isLogScaleEnabled()) {
 			y3 = yAxis.getPixelCoordinate(yAxis.getRange().lower);
 			y4 = y3;

@@ -12,6 +12,7 @@
  * Christoph Läubrich - add support for datamodel
  * Frank Buloup - Internationalization
  * Philip Wenig - series settings mappings
+ * Matthias Mailänder - area from the lower bound
  *******************************************************************************/
 package org.eclipse.swtchart;
 
@@ -231,6 +232,22 @@ public interface ILineSeries<T> extends ISeries<T> {
 	 * @param areaStrict
 	 */
 	void setAreaStrict(boolean areaStrict);
+
+	/**
+	 * Returns if the area is filled from the lower bound of the Y axis range
+	 * instead of the zero line.
+	 *
+	 * @return boolean
+	 */
+	boolean isAreaFromLowerBound();
+
+	/**
+	 * Fill the area from the lower bound of the Y axis range instead of the
+	 * zero line, so that negative values are not shown as inverted areas.
+	 *
+	 * @param areaFromLowerBound
+	 */
+	void setAreaFromLowerBound(boolean areaFromLowerBound);
 
 	/**
 	 * Enables the step chart.
