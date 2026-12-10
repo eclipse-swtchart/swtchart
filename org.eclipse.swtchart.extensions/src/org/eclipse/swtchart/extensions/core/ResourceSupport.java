@@ -31,6 +31,7 @@ import org.eclipse.swt.SWT;
 import org.eclipse.swt.SWTException;
 import org.eclipse.swt.graphics.Image;
 import org.eclipse.swtchart.Resources;
+import org.eclipse.swtchart.extensions.preferences.PreferenceInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -105,6 +106,7 @@ public class ResourceSupport extends Resources {
 					Files.createFile(path);
 				}
 				preferenceStore = new PreferenceStore(path.toAbsolutePath().toString());
+				new PreferenceInitializer().initializeDefaultPreferences();
 				/*
 				 * Load existing values.
 				 */
